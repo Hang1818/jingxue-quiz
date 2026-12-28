@@ -73,7 +73,7 @@ hvigorw assembleHap --mode module -p product=default -p module=entry@default -p 
 - 校验 HAP 内 `resources/rawfile/www/` 的 6 个网页文件与源码逐字节一致。
 - 校验 `ets/modules.abc` 中存在 `Harmony`、`pickFiles`、`saveFile`、`aiRequest`、`openExternal` 等桥接符号。
 - 公开源码通过隐私审计：HAP 与源码中只有 2 个自写示例题库、共 12 题，不包含私有题库、签名密钥或构建缓存。
-- 作者已在自己的鸿蒙真机上完成自动签名安装和试用，并确认可以发布。本仓库的自动化环境没有连接真机，因此不把真机测试描述为自动化验收。
+- 作者已在自己的鸿蒙真机上完成自动签名、安装和试用，并确认可以发布。
 
 ## 已知边界
 
