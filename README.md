@@ -1,10 +1,11 @@
 # 静学刷题
 
 **把注意力留给题目本身。**  
-一款无广告、离线优先的刷题应用：网页单文件即开即用，Android 端提供原生文件桥接与 AI 网络代理。
+一款无广告、离线优先的刷题应用：网页单文件即开即用，提供 Android 与 HarmonyOS NEXT 纯血鸿蒙版，原生桥接文件选择、保存与 AI 网络代理。
 
 ![Version](https://img.shields.io/badge/version-1.5.0-0B8F83)
 ![Platform](https://img.shields.io/badge/Android-8.0%2B-3DDC84)
+![HarmonyOS NEXT](https://img.shields.io/badge/HarmonyOS%20NEXT-API%2012%2B-0A59F7)
 ![Web](https://img.shields.io/badge/Web-offline%20single%20file-2F6FED)
 ![Ads](https://img.shields.io/badge/ads-none-6B7280)
 ![License](https://img.shields.io/badge/license-MIT-111827)
@@ -23,7 +24,7 @@
 - **不挑题库格式**：支持 `xlsx / xls / csv / json / txt` 批量导入；格式不固定时，可交给 AI 整理成结构化题目，**先预览再确认入库**。
 - **完整练习闭环**：顺序或乱序练习、自选题型与数量的模拟组卷、答题卡三色状态与跳题、手动“重点记忆 / 斩掉”。
 - **按题库整理记忆**：错题本、易错题、重点记忆、考点四个页签统一按题库折叠；一次只展开一个题库，重练和考点练习都不跨库。
-- **安卓不止套壳**：原生桥接文件选择、保存和 AI 请求转发；普通刷题离线，只有主动使用 AI 智能导入时才联网。
+- **原生端不止套壳**：Android 与 HarmonyOS NEXT 都通过原生桥接完成文件选择、保存和 AI 请求转发；普通刷题离线，只有主动使用 AI 智能导入时才联网。
 - **作者与更新入口**：在“我的 → 关于作者”可以找到作者 GitHub `@Hang1818`；“检查更新”直接打开 GitHub 上的最新 Release，安卓 APK 与鸿蒙 HAP 都内置这两个入口。
 - **为进阶用户留了实验室**：选项乱序默认关闭，需要手动开启；只打乱单选、多选选项的展示顺序，题目顺序和判分逻辑不变。
 
@@ -43,6 +44,7 @@
 | 开发者实验室 | “我的 → 开发者实验室”；选项乱序默认关闭，手动开启后仅打乱选择题选项展示顺序 |
 | 关于作者与更新 | “我的 → 关于作者”显示 GitHub `@Hang1818`；“检查更新”用系统浏览器打开 GitHub 上的最新 Release |
 | 安卓端 | WebView 承载同一套网页；原生代理 AI 请求以规避浏览器 CORS；支持系统文件选择和保存；仅申请 INTERNET 权限 |
+| 鸿蒙端 | ArkTS/ArkUI + ArkWeb 纯血鸿蒙版；`DocumentViewPicker` 文件选择/保存、`NetworkKit` AI 代理；仅申请 INTERNET 权限；公开仓库提供未签名 HAP 与源码，需自行签名 |
 
 ## 界面截图
 
@@ -71,6 +73,7 @@
 - **记忆页统一折叠**：错题本、易错题、重点记忆、考点全部按题库叠放，默认收起；点开一个题库才展开其子项，同一页只展开一个，切换页签后恢复全部收起。
 - **按题库重练与统计**：错题、易错、重点重练都只抽取该题库的题；考点按“题库 + 考点”独立统计，导出“考点统计”带题库列，Excel 新增“重点记忆”工作表。
 - **安卓 v1.5.0 同步**：公开版 APK 为 `versionCode 6`；AI 请求走安卓原生代理，回答文件选择与保存由原生桥接完成。功能与网页版一致。
+- **HarmonyOS NEXT 纯血版**：单独维护 ArkTS/ArkWeb 工程，文件选择、保存、AI 请求和打开链接均由原生桥接完成；Release 提供未签名 release/debug HAP 与完整源码，需自行用 DevEco Studio 或自动签名工具签名。作者已在自己的鸿蒙真机上签名试用并确认可以发布。
 - **作者署名与更新入口**：APK 与 HAP 的“我的”页面都新增“关于作者”（`GitHub · @Hang1818`）和“检查更新”（最新 GitHub Release）；点击用系统浏览器打开，方便后续获取更新。
 
 ## 下载与安装
@@ -94,6 +97,19 @@
 详细说明见 [`docs/安卓安装说明.md`](docs/安卓安装说明.md)。建议安装后先跑一遍自写示例题库，确认顺序练习、答题卡、错题本和导出都正常。
 
 > **未在真机上安装测试**：当前发布包完成了构建、v2/v3 签名、zipalign、权限/版本检查、APK 内资源与源码逐字节一致性等静态校验，但没有安卓真机或模拟器运行记录。如安装或运行异常，请在 Issues 里反馈机型、Android 版本和提示内容。
+
+### HarmonyOS NEXT（纯血鸿蒙）
+
+鸿蒙 NEXT 版位于 [`harmony/`](harmony/)，使用 ArkTS / ArkUI + ArkWeb，不依赖安卓兼容层。Release 附带两个 **未签名** HAP：
+
+| 文件 | 大小 | SHA256 |
+| --- | --- | --- |
+| [jingxue-harmony-v1.5.0-unsigned-release.hap](https://github.com/Hang1818/jingxue-quiz/releases/download/v1.5.0/jingxue-harmony-v1.5.0-unsigned-release.hap) | 1,228,799 字节 | `C70E80EF311DF74B68E7DAE818CEB2A3C28D73BC24B452893F6F19D23EEBD23B` |
+| [jingxue-harmony-v1.5.0-unsigned-debug.hap](https://github.com/Hang1818/jingxue-quiz/releases/download/v1.5.0/jingxue-harmony-v1.5.0-unsigned-debug.hap) | 1,243,069 字节 | `32AF0A16261CF7F4F13D69577FAB2BC01051B9D07E24A85F5DCE85C2532FAB9A` |
+
+这两个 HAP 需要先用鸿蒙自动签名工具或 DevEco Studio 签名后才能安装，仓库不包含任何签名证书、Profile 或华为账号。作者已使用自己的签名工具在鸿蒙真机上安装试用并确认可以发布；本仓库提供的仍是未签名包。若自动签名默认按 debug 类型处理，可用 debug 包；否则优先用 release 包。
+
+详细说明、桥接说明和验证边界见 [`harmony/README.md`](harmony/README.md)。
 
 ### 网页版
 
@@ -143,7 +159,8 @@
 
 - **网页端**：原生 HTML / CSS / JavaScript，无框架、无构建依赖；`xlsx.full.min.js` 使用 SheetJS CE 处理 Excel。
 - **安卓端**：单个 Activity 的 WebView 壳，Java 原生桥接；本地虚拟 HTTPS 源承载网页资源。
-- **数据**：浏览器 `localStorage` / IndexedDB（网页端）或 WebView 本地存储（安卓端），均在设备本地。
+- **鸿蒙端**：HarmonyOS NEXT Stage 模型，ArkTS / ArkUI + ArkWeb，`@kit.CoreFileKit` 文件选择与保存，`@kit.NetworkKit` 网络代理；不依赖安卓兼容层。
+- **数据**：浏览器 `localStorage` / IndexedDB（网页端）或 WebView / ArkWeb 本地存储（安卓端与鸿蒙端），均在设备本地。
 
 ```text
 .
@@ -158,6 +175,11 @@
 │  ├─ AndroidManifest.xml
 │  ├─ src/                  # MainActivity 与原生桥接
 │  └─ res/                  # 图标、主题、布局
+├─ harmony/                 # HarmonyOS NEXT 纯血鸿蒙工程（ArkTS/ArkUI + ArkWeb）
+│  ├─ AppScope/
+│  ├─ entry/src/main/       # ets 原生桥接、module.json5、rawfile/www 网页源
+│  ├─ build-profile.json5
+│  └─ README.md             # 鸿蒙版构建、签名与测试说明
 ├─ screenshots/             # 公开版干净截图
 ├─ release/                 # 已签名的公开版 APK 与 SHA256
 ├─ tools/
@@ -203,6 +225,16 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\verify_apk.ps1
 ```
 
 校验脚本会检查包名、版本、权限、v2/v3 签名、zipalign 对齐，以及 APK 内网页资源是否与 `web-src/` 逐字节一致。校验官方发布包时，可用 `-ExpectedCertSha256` 指定证书指纹。
+
+### HarmonyOS NEXT
+
+鸿蒙工程位于 [`harmony/`](harmony/) ，需要 JDK 17 与 HarmonyOS Command Line Tools（使用 5.0.5.200、`hvigorw 5.10.3`、API 12/13 SDK 编译通过）。配置好 `JAVA_HOME`、`DEVECO_SDK_HOME` 和 `PATH` 后，在 `harmony/` 目录执行：
+
+```powershell
+hvigorw assembleHap --mode module -p product=default -p module=entry@default -p buildMode=release --no-daemon
+```
+
+未配置签名时输出未签名 HAP；DevEco Studio 自动签名与更详细的签名步骤见 [`harmony/README.md`](harmony/README.md)。
 
 ## 隐私与数据安全
 

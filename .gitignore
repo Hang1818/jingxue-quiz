@@ -2,6 +2,8 @@
 build/
 dist/
 node_modules/
+.hvigor/
+oh_modules/
 __pycache__/
 *.pyc
 .cache/
@@ -17,6 +19,9 @@ __pycache__/
 *.pem
 *.key
 *.idsig
+*.hap
+*.app
+*.hsp
 .env
 .env.*
 

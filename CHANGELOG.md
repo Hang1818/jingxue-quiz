@@ -30,6 +30,14 @@
 - 原生桥接文件选择、文件保存和 AI 请求。
 - 已校验 v2/v3 签名、zipalign、权限与版本、APK 内 assets 与公开源码逐字节一致。
 
+### HarmonyOS NEXT 发布包
+
+- 新增纯血鸿蒙工程 `harmony/`：HarmonyOS NEXT Stage 模型，ArkTS/ArkUI + ArkWeb，`bundleName=com.jingxue.quiz`，版本 `1.5.0`（`versionCode=1000000`），最低 API 12（`minAPIVersion=50000012`）。
+- 原生桥接：`DocumentViewPicker` 选择题库文件、`DocumentViewPicker.save` 保存导出、`@kit.NetworkKit` 的 HTTP 请求代理、系统浏览器打开作者主页/最新 Release。
+- Release 提供未签名 HAP：`jingxue-harmony-v1.5.0-unsigned-release.hap`（1,228,799 字节，SHA256 `C70E80EF311DF74B68E7DAE818CEB2A3C28D73BC24B452893F6F19D23EEBD23B`）与 `jingxue-harmony-v1.5.0-unsigned-debug.hap`（1,243,069 字节，SHA256 `32AF0A16261CF7F4F13D69577FAB2BC01051B9D07E24A85F5DCE85C2532FAB9A`）。
+- 使用 HarmonyOS Command Line Tools 5.0.5.200 / hvigor 5.10.3 编译通过（release/debug）。仅申请 `ohos.permission.INTERNET`；HAP 内 `resources/rawfile/www/` 与公开源码逐字节一致，`ets/modules.abc` 含原生桥接符号；HAP 与源码仅含 2 个自写示例题库共 12 题。
+- 作者已在鸿蒙真机上用自动签名工具安装试用并确认可以发布；**公开 HAP 本身未签名**，使用者需要自行签名，仓库不包含任何签名证书、Profile 或华为账号。
+
 ### 校验与已知边界
 
 - 网页公开版通过自动化验收：默认仅 2 个自写示例题库（单选、多选、判断各 4 题），选项乱序默认关闭，手动开启后选择题选项打乱、判断题不变、判分正确、关闭后恢复原顺序，示例导出只含自写示例题库数据。
