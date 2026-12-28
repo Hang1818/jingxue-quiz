@@ -15,7 +15,7 @@ param(
     [string]$BuildToolsVersion = '35.0.0',
     [string]$KeystorePath = '',
     [string]$KeyAlias = '',
-    [string]$VersionCode = '5',
+    [string]$VersionCode = '6',
     [string]$VersionName = '1.5.0',
     [string]$OutputApk = ''
 )

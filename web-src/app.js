@@ -245,6 +245,14 @@
   function labSummary() {
     return getLabSettings().shuffleOptions ? '选项乱序已开启 · 点这里管理' : '默认关闭 · 选项乱序等实验功能';
   }
+  const AUTHOR_GITHUB_URL = 'https://github.com/Hang1818';
+  const PROJECT_UPDATE_URL = 'https://github.com/Hang1818/jingxue-quiz/releases/latest';
+  function openExternalLink(url) {
+    if (window.Harmony && typeof window.Harmony.openExternal === 'function') { window.Harmony.openExternal(url); return; }
+    if (window.Android && typeof window.Android.openExternal === 'function') { window.Android.openExternal(url); return; }
+    const opened = window.open(url, '_blank', 'noopener');
+    if (!opened) location.href = url;
+  }
   function displayOptionsFor(q, session) {
     const options = q.options || [];
     if (!getLabSettings().shuffleOptions || q.type === 'judge' || options.length < 3) return options;
@@ -525,6 +533,10 @@
       '</div></div>' +
       '<div class="profile-section"><div class="profile-section-title">开发者实验室</div><div class="profile-list">' +
       '<button class="profile-row" data-action="open-lab"><span class="icon-tile tone-purple">' + ic('flask', 'sm') + '</span><span class="txt"><b>开发者实验室</b><span>' + esc(labSummary()) + '</span></span>' + ic('chevRight', 'chev') + '</button>' +
+      '</div></div>' +
+      '<div class="profile-section"><div class="profile-section-title">关于作者</div><div class="profile-list">' +
+      '<button class="profile-row" data-action="open-author"><span class="icon-tile tone-blue">' + ic('user', 'sm') + '</span><span class="txt"><b>GitHub · @Hang1818</b><span>作者主页 · 欢迎 Star、Issue 和 Pull Request</span></span>' + ic('chevRight', 'chev') + '</button>' +
+      '<button class="profile-row" data-action="check-update"><span class="icon-tile tone-teal">' + ic('spark', 'sm') + '</span><span class="txt"><b>检查更新</b><span>前往 GitHub 获取静学刷题最新版本</span></span>' + ic('chevRight', 'chev') + '</button>' +
       '</div></div>' +
       '<div class="about-note">' + ic('shield', 'sm') + '<div>静学刷题 v1.5.0 · 无广告。普通刷题完全离线；只有你主动使用 AI 智能导入时，才会把所选题库文本发送至你配置的 AI 接口。清理应用数据或更换设备前，请先导出记录。</div></div></div>';
   }
@@ -816,6 +828,7 @@
   }
   function pickFiles(mode) {
     ui.pickMode = mode || 'normal';
+    if (window.Harmony && typeof window.Harmony.pickFiles === 'function') { window.Harmony.pickFiles(); return; }
     if (window.Android && typeof window.Android.pickFiles === 'function') { window.Android.pickFiles(); return; }
     const picker = ensurePicker();
     picker.value = '';
@@ -897,15 +910,18 @@
   }
   const pendingAiRequests = new Map();
   let aiRequestSeq = 0;
-  function androidAiPost(url, headers, bodyStr, timeoutMs) {
+  function nativeAiPost(url, headers, bodyStr, timeoutMs) {
     return new Promise((resolve, reject) => {
       const id = 'ai_' + Date.now() + '_' + (++aiRequestSeq);
       const timer = setTimeout(() => {
         if (pendingAiRequests.has(id)) { pendingAiRequests.delete(id); reject(new Error('AI 请求超时，请检查网络或稍后重试')); }
       }, timeoutMs || 120000);
       pendingAiRequests.set(id, { resolve: resolve, reject: reject, timer: timer });
-      try { window.Android.aiRequest(id, url, JSON.stringify(headers), bodyStr); }
-      catch (e) { clearTimeout(timer); pendingAiRequests.delete(id); reject(new Error('无法调用安卓网络代理：' + (e && e.message ? e.message : '未知错误'))); }
+      try {
+        if (window.Harmony && typeof window.Harmony.aiRequest === 'function') window.Harmony.aiRequest(id, url, JSON.stringify(headers), bodyStr);
+        else window.Android.aiRequest(id, url, JSON.stringify(headers), bodyStr);
+      }
+      catch (e) { clearTimeout(timer); pendingAiRequests.delete(id); reject(new Error('无法调用原生网络代理：' + (e && e.message ? e.message : '未知错误'))); }
     });
   }
   window.onAndroidAiResult = function (id, ok, status, body, error) {
@@ -923,8 +939,9 @@
     const headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key };
     const bodyStr = JSON.stringify({ model: cfg.model, messages: messages, temperature: opts.temperature === undefined ? 0.1 : opts.temperature, max_tokens: opts.maxTokens || 4096 });
     let res, raw;
-    if (window.Android && typeof window.Android.aiRequest === 'function') {
-      const r = await androidAiPost(url, headers, bodyStr, opts.timeoutMs || 120000);
+    const hasNativeBridge = (window.Harmony && typeof window.Harmony.aiRequest === 'function') || (window.Android && typeof window.Android.aiRequest === 'function');
+    if (hasNativeBridge) {
+      const r = await nativeAiPost(url, headers, bodyStr, opts.timeoutMs || 120000);
       res = { ok: r.ok, status: r.status, statusText: '' };
       raw = r.raw;
     } else {
@@ -1151,6 +1168,11 @@
     return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
   }
   function saveBase64(filename, mime, base64) {
+    if (window.Harmony && typeof window.Harmony.saveFile === 'function') {
+      toast('请选择保存位置…');
+      try { window.Harmony.saveFile(filename, mime, base64); } catch (e) { toast('无法调用保存：' + (e && e.message ? e.message : '未知错误')); }
+      return;
+    }
     if (window.Android && typeof window.Android.saveFile === 'function') {
       toast('请选择保存位置…');
       try { window.Android.saveFile(filename, mime, base64); } catch (e) { toast('无法调用保存：' + (e && e.message ? e.message : '未知错误')); }
@@ -1204,6 +1226,8 @@
         case 'mock-generate': await generateMock(); break;
         case 'open-ai-settings': openAiSettings(null); break;
         case 'open-lab': openLabModal(); break;
+        case 'open-author': openExternalLink(AUTHOR_GITHUB_URL); break;
+        case 'check-update': openExternalLink(PROJECT_UPDATE_URL); break;
         case 'lab-save': {
           const checkbox = document.getElementById('labShuffleOptions');
           const enabled = !!(checkbox && checkbox.checked);

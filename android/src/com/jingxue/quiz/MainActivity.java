@@ -250,6 +250,22 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void openExternal(String url) {
+            if (url == null || !url.startsWith("https://github.com/Hang1818")) {
+                toast("只允许打开作者的 GitHub 链接");
+                return;
+            }
+            runOnUiThread(() -> {
+                try {
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                    startActivity(intent);
+                } catch (Exception e) {
+                    toast("无法打开浏览器，请手动访问：" + url);
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void toast(String message) {
             runOnUiThread(() -> Toast.makeText(MainActivity.this, message == null ? "" : message, Toast.LENGTH_SHORT).show());
         }

@@ -9,7 +9,7 @@ param(
     [string]$SdkDir = '',
     [string]$JdkDir = '',
     [string]$BuildToolsVersion = '35.0.0',
-    [string]$ExpectedVersionCode = '5',
+    [string]$ExpectedVersionCode = '6',
     [string]$ExpectedVersionName = '1.5.0'
 )
 $ErrorActionPreference = 'Continue'
@@ -115,7 +115,7 @@ try {
         $dexText = [Text.Encoding]::GetEncoding(28591).GetString($ms.ToArray())
         $ms.Dispose()
     }
-    foreach ($marker in @('aiRequest', 'onAndroidAiResult', 'appassets.androidplatform.net', 'pickFiles', 'saveFile')) {
+    foreach ($marker in @('aiRequest', 'onAndroidAiResult', 'appassets.androidplatform.net', 'pickFiles', 'saveFile', 'openExternal')) {
         Report "classes.dex 包含 $marker" ($dexText -and $dexText.Contains($marker))
     }
 } finally { $zip.Dispose() }
