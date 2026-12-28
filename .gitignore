@@ -1,0 +1,28 @@
+# Local build outputs and dependencies
+build/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# Local logs and test caches (public screenshots/ are tracked)
+*.log
+
+# Signing keys and secret material — never commit these
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.idsig
+.env
+.env.*
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
